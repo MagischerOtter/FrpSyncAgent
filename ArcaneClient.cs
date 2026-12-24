@@ -25,21 +25,39 @@ public sealed class ArcaneClient
         string proxyContainerName = $"frp-fwd-{container.Name}";
         string socatScript = BuildSocatScript(container.Ports);
 
-        List<string> portBindings = [];
+        var exposedPorts = new Dictionary<string, object>();
+        var portBindings = new Dictionary<string, object[]>();
+
         foreach (PortMapping p in container.Ports)
         {
-            portBindings.Add($"{p.PublicPort}:{p.PublicPort}/{p.Protocol}");
+            string protocol = string.IsNullOrWhiteSpace(p.Protocol) ? "tcp" : p.Protocol.ToLowerInvariant();
+            string containerPortKey = $"{p.PublicPort}/{protocol}"; // ggf. p.ContainerPort, falls abweichend
+
+            exposedPorts[containerPortKey] = new { };
+            portBindings[containerPortKey] =
+            [
+                new
+            {
+                hostIp = "", // oder "0.0.0.0"
+                hostPort = p.PublicPort.ToString()
+            }
+            ];
         }
 
         object payload = new
         {
             name = proxyContainerName,
             image = "alpine/socat:latest",
-            restart = "unless-stopped",
-            networks = _config.VpsDockerNetwork,
+            restartPolicy = "unless-stopped",
+            networks = new[] { _config.VpsDockerNetwork },
             entrypoint = new[] { "/bin/sh", "-c" },
             command = new[] { socatScript },
-            ports = portBindings,
+            exposedPorts,
+            hostConfig = new
+            {
+                publishAllPorts = false,
+                portBindings
+            },
             labels = new Dictionary<string, string>
             {
                 ["managed-by"] = "frp-sync-agent",
