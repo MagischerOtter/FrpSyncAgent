@@ -16,7 +16,7 @@
         {
             "label": "build-docker-image",
             "type": "shell",
-            "command": "docker build -t 192.168.0.36:5000/FrpSyncAgent:$(git rev-parse HEAD) -t 192.168.0.36:5000/FrpSyncAgent:latest -f ${workspaceFolder}/dockerfile ${workspaceFolder}",
+            "command": "docker build -t 192:5000/frp-sync-agent:$(git rev-parse HEAD) -t 192.168.1.210:5000/frp-sync-agent:latest -f ${workspaceFolder}/Dockerfile ${workspaceFolder}",
             "dependsOn": [
                 "build"
             ],
@@ -25,7 +25,7 @@
         {
             "label": "push-docker-image-latest",
             "type": "shell",
-            "command": "docker push 192.168.0.36:5000/FrpSyncAgent:latest",
+            "command": "docker push 192.168.1.210:5000/frp-sync-agent:latest",
             "dependsOn": [
                 "build-docker-image"
             ],
@@ -34,7 +34,7 @@
         {
             "label": "push-docker-image-git-hash",
             "type": "shell",
-            "command": "docker push 192.168.0.36:5000/FrpSyncAgent:$(git rev-parse HEAD)",
+            "command": "docker push 192.168.1.210:5000/frp-sync-agent:$(git rev-parse HEAD)",
             "dependsOn": [
                 "build-docker-image"
             ],
