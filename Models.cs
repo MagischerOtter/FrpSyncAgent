@@ -21,7 +21,7 @@ public sealed record AppConfig(
     public static AppConfig FromEnvironment()
     {
         return new AppConfig(
-            DockerSocketUri: Environment.GetEnvironmentVariable("DOCKER_SOCKET") ?? "unix:///var/run/docker.sock",
+            DockerSocketUri: Environment.GetEnvironmentVariable("DOCKER_SOCKET") ?? "unix:/var/run/docker.sock",
             TargetLabel: Environment.GetEnvironmentVariable("TARGET_LABEL") ?? "frp.expose",
             FrpcAdminUrl: Environment.GetEnvironmentVariable("FRPC_ADMIN_URL") ?? "http://frpc:7400",
             FrpcAdminUser: Environment.GetEnvironmentVariable("FRPC_ADMIN_USER") ?? "admin",
