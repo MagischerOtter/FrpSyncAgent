@@ -47,7 +47,7 @@ public sealed class ArcaneClient
             }
         };
 
-        string endpoint = $"/api/environments/{_config.ArcaneEnvironmentId}/containers";
+        string endpoint = $"/api/agents/{_config.ArcaneEnvironmentId}/containers";
         using HttpResponseMessage response = await _httpClient.PostAsJsonAsync(endpoint, payload, ct);
 
         if (!response.IsSuccessStatusCode)
@@ -64,7 +64,7 @@ public sealed class ArcaneClient
     public async Task<List<string>> GetManagedProxyNamesAsync(CancellationToken ct)
     {
         List<string> managedNames = [];
-        string endpoint = $"/api/environments/{_config.ArcaneEnvironmentId}/containers";
+        string endpoint = $"/api/agents/{_config.ArcaneEnvironmentId}/containers";
 
         using HttpResponseMessage response = await _httpClient.GetAsync(endpoint, ct);
         if (!response.IsSuccessStatusCode)
@@ -112,7 +112,7 @@ public sealed class ArcaneClient
 
     public async Task RemoveProxyContainerAsync(string proxyContainerName, CancellationToken ct)
     {
-        string endpoint = $"/api/environments/{_config.ArcaneEnvironmentId}/containers/{Uri.EscapeDataString(proxyContainerName)}?force=true";
+        string endpoint = $"/api/agents/{_config.ArcaneEnvironmentId}/containers/{Uri.EscapeDataString(proxyContainerName)}?force=true";
         using HttpResponseMessage response = await _httpClient.DeleteAsync(endpoint, ct);
 
         if (!response.IsSuccessStatusCode)
