@@ -33,7 +33,7 @@ public sealed class DockerSyncWorker : BackgroundService
             }
             catch (Exception ex)
             {
-                Console.WriteLine($"[Fehler] Sync fehlgeschlagen: {ex.Message}");
+                Console.WriteLine($"[Fehler] Sync fehlgeschlagen: {ex.Message}\n{ex.StackTrace}");
             }
         }
     }
