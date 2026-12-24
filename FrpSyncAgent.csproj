@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk.Worker">
+
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UserSecretsId>dotnet-FrpSyncAgent-e9496d85-16a5-43ab-a0ba-b25bf5430bea</UserSecretsId>
+  </PropertyGroup>
+
+  <ItemGroup>
+<PackageReference Include="Docker.DotNet" Version="3.125.15" />
+    <PackageReference Include="Microsoft.Extensions.Hosting" Version="11.0.1" />
+    <PackageReference Include="Microsoft.Extensions.Http" Version="11.0.1" />
+  </ItemGroup>
+</Project>
