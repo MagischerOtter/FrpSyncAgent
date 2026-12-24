@@ -36,7 +36,7 @@ public sealed class ArcaneClient
             name = proxyContainerName,
             image = "alpine/socat:latest",
             restart = "unless-stopped",
-            network = _config.VpsDockerNetwork,
+            networks = _config.VpsDockerNetwork,
             entrypoint = new[] { "/bin/sh", "-c" },
             command = new[] { socatScript },
             ports = portBindings,

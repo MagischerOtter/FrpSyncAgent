@@ -3,6 +3,9 @@
 ##
 ## Get latest from `dotnet new gitignore`
 
+# User files
+client.http
+
 # dotenv files
 .env
 
